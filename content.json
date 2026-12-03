@@ -83,12 +83,10 @@
       "org": "Cegedim Service Center",
       "kind": "work",
       "notes": [
-        "Comprehensive management of configuration, setup, and development of an employee management application, based on JavaScript language.",
-        "Thorough elaboration of technical and functional analyses to accurately address specific client needs.",
-        "Rigorous validation of solutions found to ensure their effectiveness and compliance with requirements.",
-        "Systematic testing of new configurations to assess their operation and integration into the existing system.",
-        "Meticulous preparation of necessary documentation to ensure a clear understanding and smooth usage of the application.",
-        "Continuous provision of assistance and support to the team to resolve issues and optimize work processes."
+        "Develop and configure an employee-management application in JavaScript.",
+        "Turn client requirements into technical and functional specifications, and validate each solution against them.",
+        "Test new configurations before release to make sure they integrate cleanly with the existing system.",
+        "Write user and technical documentation, and support teammates in resolving issues."
       ]
     },
     {
@@ -97,9 +95,9 @@
       "org": "Groupe Société Générale Romania",
       "kind": "work",
       "notes": [
-        "On-call production support and incident tracking",
-        "Maintained runbooks, procedures and technical manuals",
-        "Kept systems compliant with local and international regulation"
+        "Provided on-call production support, tracking and resolving incidents.",
+        "Maintained runbooks, procedures and technical manuals used by the support team.",
+        "Kept systems compliant with local and international banking regulations."
       ]
     },
     {
@@ -108,7 +106,7 @@
       "org": "Școala Gimnazială Grigore Tocilescu",
       "kind": "work",
       "notes": [
-        "Ran the school network; diagnosed and fixed software and hardware faults"
+        "Administered the school's network and IT equipment, diagnosing and fixing hardware and software faults."
       ]
     },
     {
@@ -117,7 +115,7 @@
       "org": "Școala Gimnazială Grigore Tocilescu",
       "kind": "work",
       "notes": [
-        "Taught informatics to 11–14 year olds; assessed and tracked progress"
+        "Taught informatics to students aged 11–14, and designed lessons and assessments to track their progress."
       ]
     }
   ],
