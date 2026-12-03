@@ -8,7 +8,7 @@
     "about": [
       "I am a developer who likes clean, efficient code that solves real problems — and I am always looking for the next technology to take apart and learn.",
       "I do my best work in a team: sharing ideas, keeping everyone aligned, and shipping on time. Away from the keyboard you will find me chatting with car enthusiasts or driving my Mazda3.",
-      "My biggest secret? I can talk to AI in a way that allows me to get the job done quickly and without making any mistakes."
+      "I build with AI coding tools like Claude Code to move fast, and I review, test and make sure I understand every change before it ships. Alongside that, I'm deepening my fundamentals in JavaScript, TypeScript and React."
     ],
     "links": [
       {
@@ -150,6 +150,19 @@
         "#thepacenote"
       ],
       "href": "https://www.thepacenote.ro"
+    },
+    {
+      "name": "This portfolio",
+      "type": "Website",
+      "year": "2026",
+      "blurb": "A 3D garage built with React, Three.js and TypeScript — built with AI-assisted development (Claude Code).",
+      "tags": [
+        "#react",
+        "#threejs",
+        "#typescript",
+        "#ai"
+      ],
+      "href": "https://github.com/vladgabrielneculai/vladgabrielneculai.github.io"
     }
   ],
   "skills": [
