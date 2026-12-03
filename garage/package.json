@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "publish-site": "npm run build && node scripts/publish.mjs"
+    "publish-site": "npm run build && node scripts/publish.mjs",
+    "cv": "python3 scripts/make-cv.py public/content.json \"$PWD/node_modules\" scripts/.cv.html && node scripts/cv-pdf.cjs scripts/.cv.html public/Vlad-Gabriel-Neculai-CV.pdf"
   },
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "^5.3.0",

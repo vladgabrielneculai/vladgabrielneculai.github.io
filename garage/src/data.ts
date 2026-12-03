@@ -70,6 +70,9 @@ export async function loadContent() {
   ;({ profile, experience, projects, skills } = content)
 }
 
+// The CV as a PDF, made from this same content (`npm run cv`).
+export const CV = `${import.meta.env.BASE_URL}Vlad-Gabriel-Neculai-CV.pdf`
+
 export const tabs = [
   { id: 'home', label: 'Home' },
   { id: 'about', label: 'About me' },

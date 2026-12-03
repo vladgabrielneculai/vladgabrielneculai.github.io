@@ -1,5 +1,5 @@
-import { experience, profile, projects, skills, tabs, type Tab } from '../data'
-import { useEffect, useRef } from 'react'
+import { CV, experience, profile, projects, skills, tabs, type Tab } from '../data'
+import { useEffect, useRef, useState } from 'react'
 import { useStore } from '../store'
 
 function About() {
@@ -35,27 +35,48 @@ function About() {
   )
 }
 
+// The boot: work and studies, as two tabs in the one panel.
 function Experience() {
+  const [kind, setKind] = useState<'work' | 'edu'>('work')
+  const shown = experience.filter((h) => (kind === 'work' ? h.kind === 'work' : h.kind !== 'work'))
   return (
-    <ol className="relative border-l border-line pl-5">
-      {experience.map((h) => (
-        <li key={h.when + h.title} className="relative mb-5 last:mb-0">
-          <span className={`absolute -left-[1.56rem] top-1.5 h-2 w-2 rounded-full ${h.kind === 'work' ? 'bg-accent' : 'border-2 border-accent bg-white'}`} />
-          <p className="label">
-            {h.when} · {h.kind === 'work' ? 'Work' : 'Education'}
-          </p>
-          <h3 className="mt-1 text-[15px] font-bold leading-snug">{h.title}</h3>
-          <p className="text-sm text-ink/60">{h.org}</p>
-          {h.notes.length > 0 && (
-            <ul className="mt-1.5 list-disc space-y-0.5 pl-4 text-[13px] text-ink/70 marker:text-accent">
-              {h.notes.map((n) => (
-                <li key={n}>{n}</li>
-              ))}
-            </ul>
-          )}
-        </li>
-      ))}
-    </ol>
+    <>
+      <div role="tablist" aria-label="Experience" className="mb-5 grid grid-cols-2 gap-1 rounded-xl bg-ink/5 p-1">
+        {(
+          [
+            ['work', 'Work Experience'],
+            ['edu', 'Studies'],
+          ] as const
+        ).map(([k, label]) => (
+          <button
+            key={k}
+            role="tab"
+            aria-selected={kind === k}
+            className={`rounded-lg py-2 text-sm font-bold transition ${kind === k ? 'bg-white text-ink shadow-sm' : 'text-ink/55 hover:text-ink'}`}
+            onClick={() => setKind(k)}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      <ol key={kind} role="tabpanel" className="relative animate-[rise_0.3s_ease_both] border-l border-line pl-5">
+        {shown.map((h) => (
+          <li key={h.when + h.title} className="relative mb-5 last:mb-0">
+            <span className={`absolute -left-[1.56rem] top-1.5 h-2 w-2 rounded-full ${h.kind === 'work' ? 'bg-accent' : 'border-2 border-accent bg-white'}`} />
+            <p className="label">{h.when}</p>
+            <h3 className="mt-1 text-[15px] font-bold leading-snug">{h.title}</h3>
+            <p className="text-sm text-ink/60">{h.org}</p>
+            {h.notes.length > 0 && (
+              <ul className="mt-1.5 list-disc space-y-0.5 pl-4 text-[13px] text-ink/70 marker:text-accent">
+                {h.notes.map((n) => (
+                  <li key={n}>{n}</li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ol>
+    </>
   )
 }
 
@@ -128,6 +149,9 @@ function Contact() {
           </a>
         ))}
       </div>
+      <a href={CV} download className="btn btn-quiet mt-2 w-full">
+        Download my CV (PDF) ↓
+      </a>
       <p className="mt-6 text-xs text-ink/45">Based in {profile.location}.</p>
       <p className="mt-2 text-[11px] leading-relaxed text-ink/40">
         Impreza WRX STI and MX-5 models by{' '}

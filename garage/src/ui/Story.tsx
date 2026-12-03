@@ -5,7 +5,7 @@
 // within reach of a thumb.
 import { useProgress } from '@react-three/drei'
 import { useEffect, useRef, useState } from 'react'
-import { profile, tabs, type Tab } from '../data'
+import { CV, profile, tabs, type Tab } from '../data'
 import { leave } from '../drive'
 import { buzz, unlock } from '../sound'
 import { useStore } from '../store'
@@ -145,6 +145,9 @@ export function Story({ webgl }: { webgl: boolean }) {
             Neculai
           </h1>
           <p className="mt-3 text-[15px] leading-relaxed text-ink/70">{profile.tagline}</p>
+          <a className="btn btn-quiet mt-4" href={CV} download>
+            Download CV ↓
+          </a>
           <p className={`label mt-5 transition-opacity duration-500 ${hint ? '' : 'opacity-0'}`}>Scroll to look around the car ↓</p>
         </section>
         <nav ref={nav} className="story-nav" aria-label="Sections">

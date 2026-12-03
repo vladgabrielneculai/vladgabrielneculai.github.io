@@ -1,0 +1,111 @@
+# Builds the CV page from content.json (`npm run cv`); scripts/cv-pdf.cjs prints it to PDF.
+import html, json, re, sys
+src, fonts, out = sys.argv[1:4]
+d = json.load(open(src))
+p = d['profile']
+e = html.escape
+
+def when_key(w):
+    # sort newest first by the start date, e.g. "Sept 2024 - Now"
+    m = re.search(r'(\d{4})', w)
+    months = 'jan feb mar apr may jun jul aug sep oct nov dec'.split()
+    mo = next((i for i, n in enumerate(months) if w.lower().startswith(n)), 0)
+    return (int(m.group(1)) if m else 0, mo)
+
+work = sorted([x for x in d['experience'] if x['kind'] == 'work'], key=lambda x: when_key(x['when']), reverse=True)
+edu = sorted([x for x in d['experience'] if x['kind'] != 'work'], key=lambda x: when_key(x['when']), reverse=True)
+dash = lambda w: e(w.replace(' - ', ' — '))
+
+def entry(x):
+    notes = ''.join(f'<li>{e(n)}</li>' for n in x['notes'])
+    return f'''<div class="entry"><div class="when">{dash(x["when"])}</div><div class="what">
+      <h3>{e(x["title"])}</h3><p class="org">{e(x["org"])}</p>{f"<ul>{notes}</ul>" if notes else ""}</div></div>'''
+
+# Project descriptions, condensed from the website's text for the page.
+BLURBS = {
+    'Leuța': 'A personal-finance web app for Romanian users: one overview of ongoing credits, multiple bank accounts, meal-voucher cards and more, so you always know where your money goes.',
+    'The Pace Note': 'A website reviving Romanian rally motorsport: started as an Instagram page, now growing into articles, projects and an online merchandise shop.',
+}
+def project(x):
+    url = x.get('href', '')
+    host = re.sub(r'^https?://(www\.)?', '', url).rstrip('/')
+    return f'''<div class="proj"><div class="proj-head"><h3>{e(x["name"])}</h3><span class="tag">{e(x.get("type",""))} · {e(x["year"])}</span></div>
+      <p>{e(BLURBS.get(x["name"], x.get("blurb","")))}</p>{f'<a href="{e(url)}">{e(host)}</a>' if url else ""}</div>'''
+
+groups = []
+for s in d['skills']:
+    if s['group'] not in groups: groups.append(s['group'])
+skills = ''.join(
+    f'<div class="sg"><p class="label">{e(g)}</p>' + ''.join(
+        f'<div class="skill"><span>{e(s["name"])}</span><span class="bar"><i style="width:{s["level"]*10}%"></i></span></div>'
+        for s in d['skills'] if s['group'] == g) + '</div>' for g in groups)
+langs = ''.join(f'<div class="lang"><span>{e(l["name"])}</span><span class="muted">{e(l["level"])}</span></div>' for l in p['languages'])
+links = {l['label']: l['href'] for l in p['links']}
+short = lambda u: re.sub(r'^https?://(www\.)?', '', u).rstrip('/')
+contact = [
+    ('Email', f'<a href="mailto:{e(p["email"])}">{e(p["email"])}</a>'),
+    ('Location', e(p['location'])),
+    ('Website', '<a href="https://vladgabrielneculai.github.io">vladgabrielneculai.github.io</a>'),
+] + [(k, f'<a href="{e(links[k])}">{e(short(links[k]))}</a>') for k in ('GitHub', 'LinkedIn') if k in links]
+contact_html = ''.join(f'<div class="c"><p class="label">{k}</p><p>{v}</p></div>' for k, v in contact)
+edu_html = ''.join(f'<div class="edu"><p class="label">{dash(x["when"])}</p><h3>{e(x["title"])}</h3><p class="muted">{e(x["org"])}</p></div>' for x in edu)
+# the CV leaves the car out: drop any sentence about it
+nocar = lambda t: ' '.join(x for x in re.split(r'(?<=[.!?])\s+', t) if not re.search(r'\b(car|cars|Mazda\w*)\b', x))
+about = ''.join(f'<p>{e(nocar(a))}</p>' for a in p['about'][:2] if nocar(a))
+photo = p.get('photo', '')
+
+page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{e(p["name"])} — CV</title>
+<link rel="stylesheet" href="file://{fonts}/@fontsource-variable/manrope/index.css">
+<link rel="stylesheet" href="file://{fonts}/@fontsource-variable/jetbrains-mono/index.css">
+<style>
+@page {{ size: A4; margin: 0 }}
+* {{ box-sizing: border-box; margin: 0; padding: 0 }}
+:root {{ --ink: #14161a; --accent: #b1121d; --line: rgb(20 22 26 / .12); --muted: rgb(20 22 26 / .6) }}
+html {{ font: 400 8.8pt/1.42 'Manrope Variable', sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact }}
+a {{ color: inherit; text-decoration: none }}
+.page {{ width: 210mm; min-height: 297mm; display: grid; grid-template-columns: 64mm 1fr }}
+aside {{ background: #14161a; color: #e9ebee; padding: 12mm 7mm 10mm 9mm }}
+main {{ padding: 12mm 12mm 10mm 10mm }}
+.photo {{ width: 30mm; height: 30mm; border-radius: 50%; object-fit: cover; border: 1.2mm solid #2a2d33; margin-bottom: 5mm }}
+.label {{ font: 600 7.2pt 'JetBrains Mono Variable', monospace; letter-spacing: .06em; text-transform: uppercase; color: rgb(233 235 238 / .5) }}
+main .label {{ color: var(--muted) }}
+aside h2 {{ font-size: 8pt; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #ff5c63; margin: 5.5mm 0 2.5mm }}
+.c {{ margin-bottom: 2mm }} .c p:last-child {{ font-size: 8.3pt; word-break: break-word }}
+.sg {{ margin-bottom: 2.2mm }} .sg .label {{ margin-bottom: 1.2mm }}
+.skill {{ display: grid; grid-template-columns: 1fr 19mm; align-items: center; gap: 2mm; font-size: 8.3pt; margin-bottom: .5mm }}
+.bar {{ height: 1.3mm; background: rgb(255 255 255 / .14); border-radius: 1mm; overflow: hidden }}
+.bar i {{ display: block; height: 100%; background: var(--accent) }}
+.lang {{ display: flex; justify-content: space-between; font-size: 8.3pt; margin-bottom: .5mm }}
+.edu {{ margin-bottom: 2.6mm }} .edu h3 {{ font-size: 8.6pt; font-weight: 700; line-height: 1.3 }} .edu p {{ font-size: 8pt }}
+.muted {{ color: rgb(233 235 238 / .55) }}
+header .role {{ font: 600 8.4pt 'JetBrains Mono Variable', monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--accent) }}
+header h1 {{ font-size: 26pt; font-weight: 800; line-height: .98; letter-spacing: -.035em; margin: 1.5mm 0 3mm }}
+.about p {{ color: rgb(20 22 26 / .78); margin-bottom: 1.6mm }}
+section h2 {{ display: flex; align-items: center; gap: 3mm; font-size: 8pt; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin: 5mm 0 3mm }}
+section h2::after {{ content: ''; flex: 1; height: .3mm; background: var(--line) }}
+.entry {{ display: grid; grid-template-columns: 25mm 1fr; gap: 3mm; margin-bottom: 3mm; break-inside: avoid }}
+.when {{ font: 500 7pt/1.8 'JetBrains Mono Variable', monospace; color: var(--muted) }}
+.entry h3, .proj h3 {{ font-size: 9.8pt; font-weight: 800; line-height: 1.3 }}
+.org {{ color: var(--muted); font-weight: 600 }}
+.entry ul {{ margin: 1.2mm 0 0 4mm; color: rgb(20 22 26 / .8) }}
+.entry li {{ margin-bottom: .3mm }} .entry li::marker {{ color: var(--accent) }}
+.proj {{ border: .3mm solid var(--line); border-radius: 3mm; padding: 2.4mm 3.5mm; margin-bottom: 2.4mm; break-inside: avoid }}
+.proj-head {{ display: flex; justify-content: space-between; align-items: baseline }}
+.tag {{ font: 600 7.2pt 'JetBrains Mono Variable', monospace; letter-spacing: .05em; text-transform: uppercase; color: var(--accent) }}
+.proj p {{ color: rgb(20 22 26 / .78); margin: 1mm 0 }}
+.proj a {{ font-weight: 700; color: var(--accent) }}
+</style></head><body><div class="page">
+<aside>
+  {f'<img class="photo" src="{photo}" alt="">' if photo else ''}
+  <h2 style="margin-top:0">Contact</h2>{contact_html}
+  <h2>Skills</h2>{skills}
+  <h2>Languages</h2>{langs}
+  <h2>Education</h2>{edu_html}
+</aside>
+<main>
+  <header><p class="role">{e(p["role"])}</p><h1>{e(p["name"])}</h1><div class="about">{about}</div></header>
+  <section><h2>Experience</h2>{''.join(entry(x) for x in work)}</section>
+  <section><h2>Projects</h2>{''.join(project(x) for x in d['projects'])}</section>
+</main></div></body></html>'''
+open(out, 'w').write(page)
+print('written', out)

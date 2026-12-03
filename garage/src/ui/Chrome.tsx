@@ -1,5 +1,5 @@
 import { useProgress } from '@react-three/drei'
-import { profile, tabs } from '../data'
+import { CV, profile, tabs } from '../data'
 import { leave } from '../drive'
 import { buzz, rattle, starter, unlock } from '../sound'
 import { OPEN_TIME, useStore, WEATHERS } from '../store'
@@ -188,6 +188,9 @@ export function Chrome({ webgl }: { webgl: boolean }) {
           <span className="block text-xs text-white/60">{profile.role}</span>
         </button>
         <nav className="pointer-events-auto hidden gap-5 text-sm font-semibold md:flex" aria-label="Profiles">
+          <a href={CV} download className="text-white/70 hover:text-white">
+            CV ↓
+          </a>
           {profile.links.slice(0, 2).map((l) => (
             <a key={l.label} href={l.href} target="_blank" rel="noreferrer" className="text-white/70 hover:text-white">
               {l.label} ↗
@@ -206,9 +209,14 @@ export function Chrome({ webgl }: { webgl: boolean }) {
           Neculai
         </h1>
         <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-white/75 md:text-base">{profile.tagline}</p>
-        <button className="btn mt-5" onClick={() => set({ tab: 'about' })}>
-          About me
-        </button>
+        <div className="mt-5 flex flex-wrap gap-2">
+          <button className="btn" onClick={() => set({ tab: 'about' })}>
+            About me
+          </button>
+          <a className="btn btn-quiet" href={CV} download>
+            Download CV ↓
+          </a>
+        </div>
       </div>
 
       <nav className="tabs" aria-label="Sections">

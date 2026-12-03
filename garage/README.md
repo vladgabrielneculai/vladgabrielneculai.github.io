@@ -4,7 +4,8 @@ Single-screen portfolio built around a real-time 3D model of my Mazda3 (Machine 
 
 - Drag to turn the car.
 - Click the bonnet, the driver's door, a wheel or the boot to open Skills, About me, Projects or Experience. The other doors just open.
-- Tabs turn the car and open a content panel.
+- Tabs turn the car and open a content panel. Experience (the boot) has two tabs of its own: Work Experience and Studies.
+- “Download CV” (home screen, top-right links, Contact) serves `public/Vlad-Gabriel-Neculai-CV.pdf`: a one-page A4 CV made from the same `content.json` (it leaves out the car).
 - Phones (`src/ui/Story.tsx`) get their own layout: the garage on a stage at the top, every section in one scroll underneath it, and the camera follows the scroll to the part of the car each section belongs to. The 3D garage only loads after a tap on “Step into the garage” (a 35 KB still, `public/poster.webp`, stands in until then), so the page reads at once on a slow connection. The controls sit in a dock at the bottom: Adjust opens as a drawer, with a “Tilt the phone to look around” switch (iPhones ask permission first), and Android phones give a short vibration when the engine starts or revs. Add `?live` to start the garage straight away.
 - About me puts you in the driver's seat. To get out, click the driver's door to open it, then click the garage outside; or use "Leave the car".
 - The editor's Profile section takes a profile picture; it is stored inside `content.json`. About me puts you in the driver's seat; drag to look around.
@@ -32,6 +33,10 @@ All text is in `public/content.json`, fetched when the page opens. Two ways to e
 **On the live site (admin).** Open <https://vladgabrielneculai.github.io/?edit>. It asks for a GitHub personal access token: create a *fine-grained* token (GitHub → Settings → Developer settings → Personal access tokens), repository access limited to this repository, permission *Contents: Read and write*. **Save** commits `content.json` to `main`; the live site follows in about a minute. The token is kept only in that browser (Sign out removes it) and is sent only to GitHub. Anyone can open the page, but nothing can be saved without a token that has write access.
 
 **Locally.** With `npm run dev` running, open <http://localhost:5173/?edit>. No token needed; **Save** writes `public/content.json`. Then publish as below.
+
+## The CV
+
+After changing the content, run `npm run cv` to rebuild `public/Vlad-Gabriel-Neculai-CV.pdf` (`scripts/make-cv.py` lays the page out, `scripts/cv-pdf.cjs` prints it with Playwright, which needs to be installed: `npm i -D playwright`), then publish.
 
 ## Publish
 
