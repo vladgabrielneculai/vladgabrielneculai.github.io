@@ -74,6 +74,7 @@ export async function loadContent() {
 // content decides which.
 export const TIERS = [
   { name: 'Proficient', min: 8 },
+  { name: 'Comfortable → Proficient', min: 7 },
   { name: 'Comfortable', min: 6 },
   { name: 'Familiar', min: 0 },
 ] as const

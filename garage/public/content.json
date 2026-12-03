@@ -149,7 +149,7 @@
   "skills": [
     {
       "name": "Java",
-      "level": 8,
+      "level": 7,
       "group": "Languages"
     },
     {
@@ -194,12 +194,12 @@
     },
     {
       "name": "MySQL",
-      "level": 8,
+      "level": 7,
       "group": "Databases"
     },
     {
       "name": "PL/SQL",
-      "level": 8,
+      "level": 7,
       "group": "Databases"
     },
     {

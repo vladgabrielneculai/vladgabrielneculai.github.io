@@ -112,6 +112,7 @@ function Projects() {
 // Chip styles for the three levels: solid, tinted, outlined.
 const CHIP: Record<string, string> = {
   Proficient: 'bg-accent text-white border-accent',
+  'Comfortable → Proficient': 'bg-accent/8 text-accent border-accent',
   Comfortable: 'bg-ink/8 text-ink border-transparent',
   Familiar: 'text-ink/70 border-line',
 }

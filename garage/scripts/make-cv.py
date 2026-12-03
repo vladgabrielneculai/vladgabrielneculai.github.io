@@ -28,15 +28,15 @@ def project(x):
       <p>{e(x.get("blurb", "").strip())}</p>{f'<a href="{e(url)}">{e(host)}</a>' if url else ""}</div>'''
 
 # three levels, as on the site (src/data.ts TIERS): 8+ proficient, 6-7 comfortable, else familiar
-TIERS = [('Proficient', 8), ('Comfortable', 6), ('Familiar', 0)]
-tier = lambda lv: next(n for n, m in TIERS if lv >= m)
+TIERS = [('Proficient', 8, 'proficient'), ('Comfortable → Proficient', 7, 'rising'), ('Comfortable', 6, 'comfortable'), ('Familiar', 0, 'familiar')]
+tier = lambda lv: next(k for n, m, k in TIERS if lv >= m)
 groups = []
 for s in d['skills']:
     if s['group'] not in groups: groups.append(s['group'])
-legend = '<div class="legend">' + ''.join(f'<span><i class="chip-{n.lower()}"></i>{n}</span>' for n, _ in TIERS) + '</div>'
+legend = '<div class="legend">' + ''.join(f'<span><i class="chip-{k}"></i>{e(n)}</span>' for n, _, k in TIERS) + '</div>'
 skills = legend + ''.join(
     f'<div class="sg"><p class="label">{e(g)}</p><div class="chips">' + ''.join(
-        f'<span class="chip chip-{tier(s["level"]).lower()}">{e(s["name"])}</span>' for s in d['skills'] if s['group'] == g) + '</div></div>'
+        f'<span class="chip chip-{tier(s["level"])}">{e(s["name"])}</span>' for s in d['skills'] if s['group'] == g) + '</div></div>'
     for g in groups)
 langs = ''.join(f'<div class="lang"><span>{e(l["name"])}</span><span class="muted">{e(l["level"])}</span></div>' for l in p['languages'])
 links = {l['label']: l['href'] for l in p['links']}
@@ -77,9 +77,10 @@ aside h2 {{ font-size: 8pt; font-weight: 800; letter-spacing: .12em; text-transf
 .chips {{ display: flex; flex-wrap: wrap; gap: 1.2mm }}
 .chip {{ font-size: 8pt; font-weight: 600; padding: .5mm 2.2mm; border-radius: 3mm; border: .25mm solid rgb(255 255 255 / .22) }}
 .chip-proficient {{ background: var(--accent); border-color: var(--accent); color: #fff }}
+.chip-rising {{ background: rgb(177 18 29 / .18); border-color: var(--accent); color: #ff8a8f }}
 .chip-comfortable {{ background: rgb(255 255 255 / .12) }}
 .chip-familiar {{ color: rgb(233 235 238 / .75) }}
-.legend {{ display: flex; flex-wrap: nowrap; gap: 1.6mm; font-size: 6.4pt; white-space: nowrap; color: rgb(233 235 238 / .6); margin-bottom: 2.6mm }}
+.legend {{ display: grid; grid-template-columns: auto auto; justify-content: start; gap: 1mm 3mm; font-size: 6.6pt; white-space: nowrap; color: rgb(233 235 238 / .6); margin-bottom: 2.6mm }}
 .legend span {{ display: flex; align-items: center; gap: .9mm }}
 .legend i {{ flex: none; width: 2.3mm; height: 2.3mm; border-radius: 50%; border: .25mm solid rgb(255 255 255 / .3) }}
 .lang {{ display: flex; justify-content: space-between; font-size: 8.3pt; margin-bottom: .5mm }}
