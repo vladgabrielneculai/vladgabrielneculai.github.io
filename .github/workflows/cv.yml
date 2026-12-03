@@ -1,0 +1,61 @@
+# Keeps the PDF CV in step with the site: whenever content.json changes on main (for example
+# after publishing from admin mode), rebuild the PDF from it and commit it. The commit is
+# made with the workflow's own token, so it does not start this workflow again.
+name: Update the CV
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - content.json
+      - garage/public/content.json
+      - garage/scripts/make-cv.py
+      - garage/scripts/cv-pdf.cjs
+  workflow_dispatch: # or run it by hand from the Actions tab
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: cv
+  cancel-in-progress: true
+
+jobs:
+  cv:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: garage
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: garage/package-lock.json
+
+      # the site's fonts come from node_modules; Playwright prints the PDF
+      - run: npm ci
+      - run: npm install --no-save playwright@1.63.0
+      - run: npx playwright install --with-deps chromium
+
+      - name: Build the PDF from content.json
+        run: npm run cv
+
+      - name: Commit it if it changed
+        run: |
+          cp public/Vlad-Gabriel-Neculai-CV.pdf ../Vlad-Gabriel-Neculai-CV.pdf
+          git config user.name "Vlad Gabriel Neculai"
+          git config user.email "81146225+vladgabrielneculai@users.noreply.github.com"
+          git add public/Vlad-Gabriel-Neculai-CV.pdf ../Vlad-Gabriel-Neculai-CV.pdf
+          if git diff --cached --quiet; then echo "The CV is already up to date."; exit 0; fi
+          git commit -m "Update the CV from the latest content"
+          git pull --rebase origin main
+          git push origin HEAD:main
+
+      - name: Ask GitHub Pages to publish it
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages will pick it up with the next build."

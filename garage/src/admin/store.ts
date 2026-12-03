@@ -93,7 +93,7 @@ export async function publish() {
       useAdmin.setState({ changes: 0, status: 'Saved to public/content.json' })
     } else {
       await commit(token, content)
-      useAdmin.setState({ changes: 0, status: 'Published. The live site updates in about a minute.' })
+      useAdmin.setState({ changes: 0, status: 'Published. The site updates in about a minute, the CV shortly after.' })
     }
   } catch (e) {
     useAdmin.setState({ status: `Not published: ${e instanceof Error ? e.message : String(e)}` })

@@ -30,7 +30,7 @@ npm run dev
 
 All text is in `public/content.json`, fetched when the page opens.
 
-**On the page itself (admin mode).** Open <https://vladgabrielneculai.github.io/?admin> and sign in with your GitHub token (below). Every text on the site then gets a dashed outline: click it and type. Next to list entries are ↑ ↓ × buttons, and "+ Add" buttons add points, jobs, projects, tags and skills; click a skill chip to change its name, level or group. Changes stay in your browser until **Publish**, which commits `content.json` (Discard throws them away; Preview hides the outlines). Only the owner can edit: GitHub only accepts the commit from a token with write access to this repository, and on top of that the site refuses any token that is not the `vladgabrielneculai` account's (`src/admin/github.ts`). Visitors never see any of it. **More fields** opens the full form below for the photo, email and links. After publishing, run `npm run cv` and publish again to bring the PDF up to date.
+**On the page itself (admin mode).** Open <https://vladgabrielneculai.github.io/?admin> and sign in with your GitHub token (below). Every text on the site then gets a dashed outline: click it and type. Next to list entries are ↑ ↓ × buttons, and "+ Add" buttons add points, jobs, projects, tags and skills; click a skill chip to change its name, level or group. Changes stay in your browser until **Publish**, which commits `content.json` (Discard throws them away; Preview hides the outlines). Only the owner can edit: GitHub only accepts the commit from a token with write access to this repository, and on top of that the site refuses any token that is not the `vladgabrielneculai` account's (`src/admin/github.ts`). Visitors never see any of it. **More fields** opens the full form below for the photo, email and links. The PDF CV updates by itself a minute or two after publishing.
 
 The full form is at `/?edit`, two ways:
 
@@ -40,7 +40,7 @@ The full form is at `/?edit`, two ways:
 
 ## The CV
 
-After changing the content, run `npm run cv` to rebuild `public/Vlad-Gabriel-Neculai-CV.pdf` (`scripts/make-cv.py` lays the page out, `scripts/cv-pdf.cjs` prints it with Playwright, which needs to be installed: `npm i -D playwright`), then publish.
+This happens by itself: whenever `content.json` changes on `main` (also when you publish from admin mode), the **Update the CV** workflow (`.github/workflows/cv.yml`) rebuilds the PDF and commits it, a minute or two later. It can also be run by hand from the repository's Actions tab. To do it locally instead: run `npm run cv` to rebuild `public/Vlad-Gabriel-Neculai-CV.pdf` (`scripts/make-cv.py` lays the page out, `scripts/cv-pdf.cjs` prints it with Playwright, which needs to be installed: `npm i -D playwright`), then publish.
 
 ## Publish
 
