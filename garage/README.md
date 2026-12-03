@@ -28,7 +28,11 @@ npm run dev
 
 ## Edit the content
 
-All text is in `public/content.json`, fetched when the page opens. Two ways to edit it with the form at `/?edit`:
+All text is in `public/content.json`, fetched when the page opens.
+
+**On the page itself (admin mode).** Open <https://vladgabrielneculai.github.io/?admin> and sign in with your GitHub token (below). Every text on the site then gets a dashed outline: click it and type. Next to list entries are ↑ ↓ × buttons, and "+ Add" buttons add points, jobs, projects, tags and skills; click a skill chip to change its name, level or group. Changes stay in your browser until **Publish**, which commits `content.json` (Discard throws them away; Preview hides the outlines). Only the owner can edit: GitHub only accepts the commit from a token with write access to this repository, and on top of that the site refuses any token that is not the `vladgabrielneculai` account's (`src/admin/github.ts`). Visitors never see any of it. **More fields** opens the full form below for the photo, email and links. After publishing, run `npm run cv` and publish again to bring the PDF up to date.
+
+The full form is at `/?edit`, two ways:
 
 **On the live site (admin).** Open <https://vladgabrielneculai.github.io/?edit>. It asks for a GitHub personal access token: create a *fine-grained* token (GitHub → Settings → Developer settings → Personal access tokens), repository access limited to this repository, permission *Contents: Read and write*. **Save** commits `content.json` to `main`; the live site follows in about a minute. The token is kept only in that browser (Sign out removes it) and is sent only to GitHub. Anyone can open the page, but nothing can be saved without a token that has write access.
 

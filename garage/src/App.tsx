@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { AdminBar } from './admin/AdminBar'
 import { Scene } from './scene/Scene'
 import { PHONE, skipIntro, useStore } from './store'
 import { Away } from './ui/Away'
@@ -55,6 +56,7 @@ export default function App() {
       )}
       {webgl && <Away />}
       {!story && <Loader />}
+      <AdminBar />
     </>
   )
 }

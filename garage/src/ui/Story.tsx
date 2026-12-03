@@ -8,6 +8,8 @@ import { useEffect, useRef, useState } from 'react'
 import { CV, profile, tabs, type Tab } from '../data'
 import { leave } from '../drive'
 import { buzz, unlock } from '../sound'
+import { Editable } from '../admin/Editable'
+import { useAdmin } from '../admin/store'
 import { useStore } from '../store'
 import { AdjustControls } from './Chrome'
 import { BODY } from './Panel'
@@ -89,6 +91,7 @@ function Dock({ webgl }: { webgl: boolean }) {
 }
 
 export function Story({ webgl }: { webgl: boolean }) {
+  useAdmin((s) => s.version)
   const tab = useStore((s) => s.tab)
   const set = useStore((s) => s.set)
   const scroller = useRef<HTMLElement>(null)
@@ -138,13 +141,13 @@ export function Story({ webgl }: { webgl: boolean }) {
       <Poster webgl={webgl} />
       <main ref={scroller} className="story" aria-label="Vlad Gabriel Neculai">
         <section data-tab="home" className="px-5 pb-6 pt-6">
-          <p className="label !text-accent">{profile.role}</p>
+          <Editable as="p" path={['profile', 'role']} value={profile.role} label="Role" className="label !text-accent" />
           <h1 className="mt-1.5 text-[2.5rem] font-extrabold leading-[0.95] tracking-[-0.04em]">
             Vlad Gabriel
             <br />
             Neculai
           </h1>
-          <p className="mt-3 text-[15px] leading-relaxed text-ink/70">{profile.tagline}</p>
+          <Editable as="p" path={['profile', 'tagline']} value={profile.tagline} multiline label="Tagline" className="mt-3 text-[15px] leading-relaxed text-ink/70" />
           <a className="btn btn-quiet mt-4" href={CV} download>
             Download CV ↓
           </a>

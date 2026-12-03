@@ -1,49 +1,11 @@
 // Content editor, opened at /?edit. Two ways to save:
 //  - under `npm run dev`, straight to public/content.json through the dev server;
-//  - on the live site, as a commit to the GitHub repository. That needs a personal access
-//    token with write access to the repository, which is what makes someone an admin: the
-//    page itself is public, but nothing can be saved without one.
+//  - on the live site, as a commit to the GitHub repository. That needs the owner's personal
+//    access token with write access to the repository (see src/admin/github.ts): the page
+//    itself is public, but nothing can be saved without one.
 import { useState } from 'react'
+import { checkToken, commit, REPO, TOKEN_KEY } from '../admin/github'
 import { content, templates, type Content } from '../data'
-
-const REPO = 'vladgabrielneculai/vladgabrielneculai.github.io'
-const BRANCH = 'main'
-// The live copy first, then the source copy, so a rebuild cannot bring old text back.
-const FILES = ['content.json', 'garage/public/content.json']
-const TOKEN_KEY = 'portfolio-admin-token'
-const API = `https://api.github.com/repos/${REPO}`
-
-const gh = (token: string, path: string, init?: RequestInit) =>
-  fetch(API + path, { ...init, headers: { authorization: `Bearer ${token}`, accept: 'application/vnd.github+json', 'x-github-api-version': '2022-11-28' } })
-
-function toBase64(text: string) {
-  let bin = ''
-  for (const byte of new TextEncoder().encode(text)) bin += String.fromCharCode(byte)
-  return btoa(bin)
-}
-
-// Resolves to null when the token can write to the repository, otherwise to the reason.
-async function checkToken(token: string) {
-  const res = await gh(token, '')
-  if (res.status === 401) return 'GitHub rejected this token.'
-  if (!res.ok) return `GitHub answered ${res.status}. The token may not cover this repository.`
-  const repo = await res.json()
-  return repo.permissions?.push ? null : 'This token can read the repository but not write to it.'
-}
-
-async function commit(token: string, data: Content) {
-  const body = JSON.stringify(data, null, 2) + '\n'
-  for (const file of FILES) {
-    const current = await gh(token, `/contents/${file}?ref=${BRANCH}`)
-    if (!current.ok) throw new Error(`could not read ${file} (${current.status})`)
-    const { sha } = await current.json()
-    const put = await gh(token, `/contents/${file}`, {
-      method: 'PUT',
-      body: JSON.stringify({ message: 'Update portfolio content', content: toBase64(body), sha, branch: BRANCH }),
-    })
-    if (!put.ok) throw new Error(`could not save ${file} (${put.status})`)
-  }
-}
 
 type Json = string | number | Json[] | { [k: string]: Json }
 
@@ -145,7 +107,8 @@ function Field({ name, value, onChange, parent = '' }: { name: string; value: Js
   )
 }
 
-function SignIn({ onToken }: { onToken: (t: string) => void }) {
+// Also used on the site itself, over the page, when /?admin is opened (src/admin/AdminBar.tsx).
+export function SignIn({ onToken, onCancel }: { onToken: (t: string) => void; onCancel?: () => void }) {
   const [value, setValue] = useState('')
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
@@ -163,12 +126,12 @@ function SignIn({ onToken }: { onToken: (t: string) => void }) {
     setBusy(false)
   }
   return (
-    <div className="grid h-full place-items-center overflow-y-auto bg-paper p-5">
+    <div className={onCancel ? 'fixed inset-0 z-[90] grid place-items-center overflow-y-auto bg-black/60 p-5 backdrop-blur-sm' : 'grid h-full place-items-center overflow-y-auto bg-paper p-5'}>
       <form onSubmit={submit} className="w-full max-w-md rounded-2xl border border-line bg-white p-6 shadow-xl">
         <h1 className="text-xl font-extrabold tracking-tight">Admin sign-in</h1>
         <p className="mt-2 text-sm leading-relaxed text-ink/65">
-          Editing this site needs a GitHub personal access token that can write to <span className="font-semibold text-ink">{REPO}</span>. It is kept only in this browser and sent
-          only to GitHub.
+          Editing this site needs the owner's GitHub personal access token, with write access to <span className="font-semibold text-ink">{REPO}</span>. Any other token is refused. It is
+          kept only in this browser and sent only to GitHub.
         </p>
         <label className="ed-field mt-4">
           <span>Access token</span>
@@ -183,9 +146,15 @@ function SignIn({ onToken }: { onToken: (t: string) => void }) {
           <button className="btn" disabled={busy}>
             {busy ? 'Checking…' : 'Sign in'}
           </button>
-          <a className="text-sm font-semibold text-ink/60 hover:text-ink" href="./">
-            Back to site
-          </a>
+          {onCancel ? (
+            <button type="button" className="text-sm font-semibold text-ink/60 hover:text-ink" onClick={onCancel}>
+              Cancel
+            </button>
+          ) : (
+            <a className="text-sm font-semibold text-ink/60 hover:text-ink" href="./">
+              Back to site
+            </a>
+          )}
         </div>
         <p className="mt-5 border-t border-line pt-4 text-xs leading-relaxed text-ink/50">
           Create one on GitHub: Settings → Developer settings → Personal access tokens → Fine-grained tokens. Repository access: only this repository. Permissions: Contents → Read and

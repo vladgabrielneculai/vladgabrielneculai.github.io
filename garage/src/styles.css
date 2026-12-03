@@ -632,3 +632,103 @@ input[type='range']::-moz-range-thumb {
   opacity: 0 !important;
   pointer-events: none !important;
 }
+
+/* ---- Admin mode (/?admin, src/admin): click any text to edit it */
+.editable {
+  border-radius: 0.3rem;
+  outline: 1.5px dashed transparent;
+  outline-offset: 2px;
+  cursor: text;
+  transition: outline-color 0.15s, background 0.15s;
+}
+.editable:hover {
+  outline-color: rgb(177 18 29 / 0.55);
+}
+.editable:focus {
+  outline: 2px solid var(--color-accent);
+  background: rgb(177 18 29 / 0.06);
+}
+.editable[data-empty]:empty::before {
+  content: attr(data-empty);
+  opacity: 0.4;
+}
+button.editable {
+  cursor: pointer;
+}
+.admin-row {
+  position: relative;
+}
+.admin-tools {
+  display: inline-flex;
+  gap: 0.15rem;
+  margin-left: 0.4rem;
+  vertical-align: middle;
+  opacity: 0.35;
+  transition: opacity 0.15s;
+}
+.admin-row:hover > .admin-tools,
+.admin-tools:focus-within {
+  opacity: 1;
+}
+.admin-tools button {
+  display: grid;
+  place-items: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--color-ink);
+  background: #fff;
+  border: 1px solid var(--color-line);
+  border-radius: 0.35rem;
+}
+.admin-tools .admin-remove {
+  color: var(--color-accent);
+}
+.admin-add {
+  margin: 0.4rem 0;
+  padding: 0.2rem 0.6rem;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-accent);
+  border: 1.5px dashed rgb(177 18 29 / 0.45);
+  border-radius: 999px;
+}
+.admin-add:hover {
+  background: rgb(177 18 29 / 0.06);
+}
+.admin-bar {
+  position: fixed;
+  z-index: 85;
+  top: 0.75rem;
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 0.9rem;
+  width: max-content;
+  max-width: calc(100vw - 1.5rem);
+  padding: 0.55rem 0.7rem 0.55rem 1rem;
+  font-size: 13px;
+  color: #fff;
+  background: rgb(20 22 26 / 0.94);
+  border-radius: 1rem;
+  box-shadow: 0 12px 34px rgb(0 0 0 / 0.35);
+  backdrop-filter: blur(10px);
+}
+.admin-btn {
+  padding: 0.4rem 0.9rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--color-accent);
+  border-radius: 999px;
+}
+.admin-btn-quiet {
+  background: rgb(255 255 255 / 0.12);
+}
+.admin-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}

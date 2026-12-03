@@ -1,4 +1,6 @@
 import { useProgress } from '@react-three/drei'
+import { Editable } from '../admin/Editable'
+import { useAdmin } from '../admin/store'
 import { CV, profile, tabs } from '../data'
 import { leave } from '../drive'
 import { buzz, rattle, starter, unlock } from '../sound'
@@ -176,6 +178,7 @@ function Adjust() {
 }
 
 export function Chrome({ webgl }: { webgl: boolean }) {
+  useAdmin((s) => s.version)
   const tab = useStore((s) => s.tab)
   const set = useStore((s) => s.set)
   const home = tab === 'home'
@@ -202,13 +205,13 @@ export function Chrome({ webgl }: { webgl: boolean }) {
       {/* Home headline, over a soft shadow so it reads against the garage */}
       <div className={`scrim ${home ? '' : 'opacity-0'}`} />
       <div aria-hidden={!home} inert={!home} className={`intro ${home ? '' : 'pointer-events-none translate-y-3 opacity-0'}`}>
-        <p className="label !text-[#ff5c63]">{profile.role}</p>
+        <Editable as="p" path={['profile', 'role']} value={profile.role} label="Role" className="label !text-[#ff5c63]" />
         <h1 className="mt-2 text-[clamp(2.1rem,6vw,5rem)] font-extrabold leading-[0.95] tracking-[-0.04em] text-white">
           Vlad Gabriel
           <br />
           Neculai
         </h1>
-        <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-white/75 md:text-base">{profile.tagline}</p>
+        <Editable as="p" path={['profile', 'tagline']} value={profile.tagline} multiline label="Tagline" className="mt-4 max-w-sm text-[15px] leading-relaxed text-white/75 md:text-base" />
         <div className="mt-5 flex flex-wrap gap-2">
           <button className="btn" onClick={() => set({ tab: 'about' })}>
             About me
