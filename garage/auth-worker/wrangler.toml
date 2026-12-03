@@ -1,0 +1,11 @@
+# Only needed to deploy from the command line (`npx wrangler deploy`); pasting worker.js into
+# the Cloudflare dashboard works just as well. The client secret is never kept here: set it
+# with `npx wrangler secret put CLIENT_SECRET`.
+name = "portfolio-admin"
+main = "worker.js"
+compatibility_date = "2025-06-01"
+
+[vars]
+OWNER = "vladgabrielneculai"
+SITE = "https://vladgabrielneculai.github.io"
+CLIENT_ID = ""

@@ -3,13 +3,14 @@
 // this browser until Publish commits them; Discard reloads the live content.
 import { useEffect, useState } from 'react'
 import { SignIn } from '../ui/Editor'
-import { checkToken } from './github'
+import { checkToken, returnedFromGitHub } from './github'
 import { discard, publish, savedToken, signIn, signOut, startLocal, useAdmin } from './store'
 
 export function AdminBar() {
   const a = useAdmin()
   const [checking, setChecking] = useState(true)
   const [closed, setClosed] = useState(false)
+  const [notice, setNotice] = useState('')
 
   // A token saved on an earlier visit is checked with GitHub again before editing turns on.
   useEffect(() => {
@@ -18,10 +19,18 @@ export function AdminBar() {
       setChecking(false)
       return
     }
-    const t = savedToken()
+    // just back from "Sign in with GitHub"?
+    const back = returnedFromGitHub()
+    if (back?.error) setNotice(back.error)
+    const t = back?.token ?? savedToken()
     if (!t) return setChecking(false)
     checkToken(t)
-      .then((problem) => (problem ? signOut() : signIn(t)))
+      .then((problem) => {
+        if (!problem) return signIn(t)
+        signOut()
+        // a saved sign-in that has run out (GitHub's last 8 hours) just asks again
+        if (back?.token) setNotice(problem)
+      })
       .catch(() => {})
       .finally(() => setChecking(false))
   }, [])
@@ -35,7 +44,7 @@ export function AdminBar() {
   }, [a.changes])
 
   if (!a.asked || checking) return null
-  if (!a.on) return closed ? null : <SignIn onToken={signIn} onCancel={() => setClosed(true)} />
+  if (!a.on) return closed ? null : <SignIn onToken={signIn} onCancel={() => setClosed(true)} notice={notice} />
 
   return (
     <div className="admin-bar" role="region" aria-label="Editing">

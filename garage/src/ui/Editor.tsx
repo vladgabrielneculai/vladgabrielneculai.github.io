@@ -4,7 +4,7 @@
 //    access token with write access to the repository (see src/admin/github.ts): the page
 //    itself is public, but nothing can be saved without one.
 import { useState } from 'react'
-import { checkToken, commit, REPO, TOKEN_KEY } from '../admin/github'
+import { AUTH_URL, checkToken, commit, REPO, signInWithGitHub, TOKEN_KEY } from '../admin/github'
 import { content, templates, type Content } from '../data'
 
 type Json = string | number | Json[] | { [k: string]: Json }
@@ -108,9 +108,10 @@ function Field({ name, value, onChange, parent = '' }: { name: string; value: Js
 }
 
 // Also used on the site itself, over the page, when /?admin is opened (src/admin/AdminBar.tsx).
-export function SignIn({ onToken, onCancel }: { onToken: (t: string) => void; onCancel?: () => void }) {
+export function SignIn({ onToken, onCancel, notice = '' }: { onToken: (t: string) => void; onCancel?: () => void; notice?: string }) {
   const [value, setValue] = useState('')
-  const [error, setError] = useState('')
+  const [error, setError] = useState(notice)
+  const [withToken, setWithToken] = useState(!AUTH_URL)
   const [busy, setBusy] = useState(false)
   const submit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -130,22 +131,38 @@ export function SignIn({ onToken, onCancel }: { onToken: (t: string) => void; on
       <form onSubmit={submit} className="w-full max-w-md rounded-2xl border border-line bg-white p-6 shadow-xl">
         <h1 className="text-xl font-extrabold tracking-tight">Admin sign-in</h1>
         <p className="mt-2 text-sm leading-relaxed text-ink/65">
-          Editing this site needs the owner's GitHub personal access token, with write access to <span className="font-semibold text-ink">{REPO}</span>. Any other token is refused. It is
-          kept only in this browser and sent only to GitHub.
+          Only the owner of this site can edit it. {AUTH_URL ? 'Sign in with your GitHub account.' : <>Sign in with a GitHub personal access token that can write to <span className="font-semibold text-ink">{REPO}</span>; any other token is refused. It is kept only in this browser and sent only to GitHub.</>}
         </p>
-        <label className="ed-field mt-4">
-          <span>Access token</span>
-          <input type="password" autoComplete="off" value={value} onChange={(e) => setValue(e.target.value)} placeholder="github_pat_…" required />
-        </label>
+        {AUTH_URL && (
+          <button type="button" className="btn mt-4 w-full gap-2" onClick={signInWithGitHub}>
+            <svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden>
+              <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" />
+            </svg>
+            Sign in with GitHub
+          </button>
+        )}
+        {AUTH_URL && !withToken && (
+          <button type="button" className="mt-3 text-xs font-semibold text-ink/50 hover:text-ink" onClick={() => setWithToken(true)}>
+            Use an access token instead
+          </button>
+        )}
+        {withToken && (
+          <label className="ed-field mt-4">
+            <span>Access token</span>
+            <input type="password" autoComplete="off" value={value} onChange={(e) => setValue(e.target.value)} placeholder="github_pat_…" required />
+          </label>
+        )}
         {error && (
           <p className="mt-2 text-sm text-accent" role="alert">
             {error}
           </p>
         )}
         <div className="mt-5 flex items-center gap-3">
-          <button className="btn" disabled={busy}>
-            {busy ? 'Checking…' : 'Sign in'}
-          </button>
+          {withToken && (
+            <button className="btn" disabled={busy}>
+              {busy ? 'Checking…' : 'Sign in'}
+            </button>
+          )}
           {onCancel ? (
             <button type="button" className="text-sm font-semibold text-ink/60 hover:text-ink" onClick={onCancel}>
               Cancel
@@ -156,7 +173,7 @@ export function SignIn({ onToken, onCancel }: { onToken: (t: string) => void; on
             </a>
           )}
         </div>
-        <p className="mt-5 border-t border-line pt-4 text-xs leading-relaxed text-ink/50">
+        <p className={`mt-5 border-t border-line pt-4 text-xs leading-relaxed text-ink/50 ${withToken ? '' : 'hidden'}`}>
           Create one on GitHub: Settings → Developer settings → Personal access tokens → Fine-grained tokens. Repository access: only this repository. Permissions: Contents → Read and
           write.
         </p>
