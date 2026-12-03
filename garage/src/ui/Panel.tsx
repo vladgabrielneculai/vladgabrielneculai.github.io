@@ -109,25 +109,41 @@ function Projects() {
   )
 }
 
+// Chip styles for the three levels: solid, tinted, outlined.
+const CHIP: Record<string, string> = {
+  Proficient: 'bg-accent text-white border-accent',
+  Comfortable: 'bg-ink/8 text-ink border-transparent',
+  Familiar: 'text-ink/70 border-line',
+}
+
+// Skills by category; how well each is known shows in its chip (see the legend).
 function Skills() {
+  const groups = [...new Set(skills.map((s) => s.group))]
   return (
     <div className="space-y-5">
-      {TIERS.map((t) => {
-        const list = skills.filter((s) => tierOf(s.level) === t.name)
-        if (!list.length) return null
-        return (
-          <div key={t.name}>
-            <p className="label mb-2">{t.name}</p>
-            <ul className="flex flex-wrap gap-1.5">
-              {list.map((s) => (
-                <li key={s.name} className={`rounded-full px-3 py-1.5 text-[13px] font-semibold ${t.name === 'Proficient' ? 'bg-accent text-white' : t.name === 'Comfortable' ? 'bg-ink/8 text-ink' : 'border border-line text-ink/70'}`}>
+      <ul className="flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-ink/60" aria-label="Levels">
+        {TIERS.map((t) => (
+          <li key={t.name} className="flex items-center gap-1.5">
+            <span className={`h-3 w-3 rounded-full border ${CHIP[t.name]}`} />
+            {t.name}
+          </li>
+        ))}
+      </ul>
+      {groups.map((g) => (
+        <div key={g}>
+          <p className="label mb-2">{g}</p>
+          <ul className="flex flex-wrap gap-1.5">
+            {skills
+              .filter((s) => s.group === g)
+              .map((s) => (
+                <li key={s.name} className={`rounded-full border px-3 py-1.5 text-[13px] font-semibold ${CHIP[tierOf(s.level)]}`}>
                   {s.name}
+                  <span className="sr-only"> ({tierOf(s.level)})</span>
                 </li>
               ))}
-            </ul>
-          </div>
-        )
-      })}
+          </ul>
+        </div>
+      ))}
     </div>
   )
 }

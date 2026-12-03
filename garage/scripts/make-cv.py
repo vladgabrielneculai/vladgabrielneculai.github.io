@@ -30,10 +30,14 @@ def project(x):
 # three levels, as on the site (src/data.ts TIERS): 8+ proficient, 6-7 comfortable, else familiar
 TIERS = [('Proficient', 8), ('Comfortable', 6), ('Familiar', 0)]
 tier = lambda lv: next(n for n, m in TIERS if lv >= m)
-skills = ''.join(
-    f'<div class="sg"><p class="label">{n}</p><div class="chips">' + ''.join(
-        f'<span class="chip chip-{n.lower()}">{e(s["name"])}</span>' for s in d['skills'] if tier(s['level']) == n) + '</div></div>'
-    for n, _ in TIERS if any(tier(s['level']) == n for s in d['skills']))
+groups = []
+for s in d['skills']:
+    if s['group'] not in groups: groups.append(s['group'])
+legend = '<div class="legend">' + ''.join(f'<span><i class="chip-{n.lower()}"></i>{n}</span>' for n, _ in TIERS) + '</div>'
+skills = legend + ''.join(
+    f'<div class="sg"><p class="label">{e(g)}</p><div class="chips">' + ''.join(
+        f'<span class="chip chip-{tier(s["level"]).lower()}">{e(s["name"])}</span>' for s in d['skills'] if s['group'] == g) + '</div></div>'
+    for g in groups)
 langs = ''.join(f'<div class="lang"><span>{e(l["name"])}</span><span class="muted">{e(l["level"])}</span></div>' for l in p['languages'])
 links = {l['label']: l['href'] for l in p['links']}
 short = lambda u: re.sub(r'^https?://(www\.)?', '', u).rstrip('/')
@@ -59,14 +63,14 @@ page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{e(
 html {{ font: 400 8.5pt/1.36 'Manrope Variable', sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact }}
 a {{ color: inherit; text-decoration: none }}
 .page {{ width: 210mm; min-height: 297mm; display: grid; grid-template-columns: 64mm 1fr }}
-aside {{ background: #14161a; color: #e9ebee; padding: 12mm 7mm 10mm 9mm }}
+aside {{ background: #14161a; color: #e9ebee; padding: 12mm 6mm 10mm 8mm }}
 main {{ padding: 11mm 11mm 8mm 9mm }}
 .photo {{ width: 30mm; height: 30mm; border-radius: 50%; object-fit: cover; border: 1.2mm solid #2a2d33; margin-bottom: 5mm }}
 .label {{ font: 600 7.2pt 'JetBrains Mono Variable', monospace; letter-spacing: .06em; text-transform: uppercase; color: rgb(233 235 238 / .5) }}
 main .label {{ color: var(--muted) }}
 aside h2 {{ font-size: 8pt; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #ff5c63; margin: 5.5mm 0 2.5mm }}
 .c {{ margin-bottom: 2mm }} .c p:last-child {{ font-size: 8.3pt; word-break: break-word }}
-.sg {{ margin-bottom: 3mm }} .sg .label {{ margin-bottom: 1.4mm }}
+.sg {{ margin-bottom: 2.4mm }} .sg .label {{ margin-bottom: 1.4mm }}
 .skill {{ display: grid; grid-template-columns: 1fr 19mm; align-items: center; gap: 2mm; font-size: 8.3pt; margin-bottom: .5mm }}
 .bar {{ height: 1.3mm; background: rgb(255 255 255 / .14); border-radius: 1mm; overflow: hidden }}
 .bar i {{ display: block; height: 100%; background: var(--accent) }}
@@ -75,6 +79,9 @@ aside h2 {{ font-size: 8pt; font-weight: 800; letter-spacing: .12em; text-transf
 .chip-proficient {{ background: var(--accent); border-color: var(--accent); color: #fff }}
 .chip-comfortable {{ background: rgb(255 255 255 / .12) }}
 .chip-familiar {{ color: rgb(233 235 238 / .75) }}
+.legend {{ display: flex; flex-wrap: nowrap; gap: 1.6mm; font-size: 6.4pt; white-space: nowrap; color: rgb(233 235 238 / .6); margin-bottom: 2.6mm }}
+.legend span {{ display: flex; align-items: center; gap: .9mm }}
+.legend i {{ flex: none; width: 2.3mm; height: 2.3mm; border-radius: 50%; border: .25mm solid rgb(255 255 255 / .3) }}
 .lang {{ display: flex; justify-content: space-between; font-size: 8.3pt; margin-bottom: .5mm }}
 .edu {{ margin-bottom: 2.6mm }} .edu h3 {{ font-size: 8.6pt; font-weight: 700; line-height: 1.3 }} .edu p {{ font-size: 8pt }}
 .muted {{ color: rgb(233 235 238 / .55) }}

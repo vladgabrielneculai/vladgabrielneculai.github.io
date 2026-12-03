@@ -148,19 +148,49 @@
   ],
   "skills": [
     {
-      "name": "AI-assisted development",
-      "level": 9,
-      "group": "Other"
-    },
-    {
       "name": "Java",
       "level": 8,
+      "group": "Languages"
+    },
+    {
+      "name": "JavaScript",
+      "level": 7,
       "group": "Languages"
     },
     {
       "name": "PHP",
       "level": 5,
       "group": "Languages"
+    },
+    {
+      "name": "React",
+      "level": 6,
+      "group": "Frameworks & Libraries"
+    },
+    {
+      "name": "Tailwind CSS",
+      "level": 6,
+      "group": "Frameworks & Libraries"
+    },
+    {
+      "name": "Three.js",
+      "level": 6,
+      "group": "Frameworks & Libraries"
+    },
+    {
+      "name": "Next.js",
+      "level": 5,
+      "group": "Frameworks & Libraries"
+    },
+    {
+      "name": "HTML",
+      "level": 9,
+      "group": "Web"
+    },
+    {
+      "name": "CSS",
+      "level": 8,
+      "group": "Web"
     },
     {
       "name": "MySQL",
@@ -173,29 +203,9 @@
       "group": "Databases"
     },
     {
-      "name": "HTML",
+      "name": "AI-assisted development",
       "level": 9,
-      "group": "Frontend"
-    },
-    {
-      "name": "CSS",
-      "level": 8,
-      "group": "Frontend"
-    },
-    {
-      "name": "JavaScript",
-      "level": 7,
-      "group": "Languages"
-    },
-    {
-      "name": "React",
-      "level": 6,
-      "group": "Frameworks"
-    },
-    {
-      "name": "Next.js",
-      "level": 5,
-      "group": "Frameworks"
+      "group": "Other"
     }
   ]
 }

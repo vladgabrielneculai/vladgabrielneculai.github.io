@@ -261,7 +261,7 @@ export default function Editor() {
           ))}
         </nav>
         <Field name={section} value={data[section] as Json} onChange={(v) => setData({ ...data, [section]: v } as Content)} />
-        <p className="mt-6 text-xs text-ink/50">Skill level is 0–10: 8 and up shows as Proficient, 6–7 as Comfortable, below that as Familiar. Leave a project's Href empty to hide its link. {local ? 'Saved changes go live after you run npm run publish-site, commit and push.' : 'Saving commits the change to GitHub; the live site follows in about a minute.'}</p>
+        <p className="mt-6 text-xs text-ink/50">Skills are shown by group, in the order the groups first appear; level is 0–10: 8 and up shows as Proficient, 6–7 as Comfortable, below that as Familiar. Leave a project's Href empty to hide its link. {local ? 'Saved changes go live after you run npm run publish-site, commit and push.' : 'Saving commits the change to GitHub; the live site follows in about a minute.'}</p>
       </div>
     </div>
   )
