@@ -99,3 +99,18 @@ export const useStore = create<State>((set) => ({
   // Clicking a panel opens it and jumps to its tab; clicking again closes it.
   toggle: (part) => set((s) => (s.open[part] ? { open: { ...s.open, [part]: false } } : { open: { ...s.open, [part]: true }, tab: zones[part].tab ?? s.tab })),
 }))
+
+// Choosing a section any way at all (the tabs, the phone's chips, scrolling) opens its part of
+// the car, just as clicking that part does: the bonnet for Skills, the boot for Experience.
+// (The driver's door for About me is opened by the camera as it gets in.)
+const PART_OF: Partial<Record<Tab, Part>> = { skills: 'hood', experience: 'trunk' }
+useStore.subscribe((s, prev) => {
+  if (s.tab === prev.tab) return
+  const was = PART_OF[prev.tab]
+  const now = PART_OF[s.tab]
+  if (!was && !now) return
+  const open = { ...s.open }
+  if (was) open[was] = false
+  if (now) open[now] = true
+  s.set({ open })
+})

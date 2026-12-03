@@ -492,7 +492,7 @@ export function Car() {
   // Rigged once per loaded model: React may render this more than once before it mounts (when
   // something beside it is still loading), and rigging changes the model in place.
   const r = useMemo(() => (scene.userData.rig ??= rig(scene)) as ReturnType<typeof rig>, [scene])
-  const v = useRef({ drop: 0, camber: 0, lights: 0 })
+  const v = useRef({ drop: 0, camber: 0, lights: 0, steer: 0 })
   // The engine: whether it is running, since when, its speed, throttle, and how the body moves
   // on its mounts and springs.
   const eng = useRef({ on: false, t0: 0, rpm: 0, prev: 0, throttle: 0, roll: 0, pitch: 0, voice: null as Engine | null })
@@ -505,6 +505,8 @@ export function Car() {
   useFrame(({ camera }, dt) => {
     const s = useStore.getState()
     const a = v.current
+    // Projects: parked, the front wheels turn out to show off the rims.
+    easing.damp(a, 'steer', drive.phase === 'home' && s.tab === 'projects' ? 0.5 : 0, 0.4, dt)
     // Out for a drive: place the car, turn the wheels, steer the fronts.
     step(dt)
     // Each wheel finds the ground under it (only the kerb is not flat), the car sits on their
@@ -525,7 +527,7 @@ export function Car() {
     }
     r.wheels.forEach((w, i) => {
       w.spin.rotation.x = drive.roll / r.tyreRadius
-      w.pivot.rotation.y = w.front ? drive.steer : 0
+      w.pivot.rotation.y = w.front ? drive.steer + a.steer : 0
       w.pivot.position.y = bases[i].y + h[i] - drive.y
     })
     // Suspension: the body squats as it pulls away, dives as it brakes and leans out of turns,

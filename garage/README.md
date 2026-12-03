@@ -4,7 +4,7 @@ Single-screen portfolio built around a real-time 3D model of my Mazda3 (Machine 
 
 - Drag to turn the car.
 - Click the bonnet, the driver's door, a wheel or the boot to open Skills, About me, Projects or Experience. The other doors just open.
-- Tabs turn the car and open a content panel. Experience (the boot) has two tabs of its own: Work Experience and Studies.
+- Tabs turn the car and open a content panel, and act on the car the way clicking it does: Experience opens the boot, Skills the bonnet, About me the driver's door, and Projects turns the front wheels out to show the rims (also on phones, as you scroll). Experience (the boot) has two tabs of its own: Work Experience and Studies.
 - “Download CV” (home screen, top-right links, Contact) serves `public/Vlad-Gabriel-Neculai-CV.pdf`: a one-page A4 CV made from the same `content.json` (it leaves out the car).
 - Phones (`src/ui/Story.tsx`) get their own layout: the garage on a stage at the top, every section in one scroll underneath it, and the camera follows the scroll to the part of the car each section belongs to. The 3D garage only loads after a tap on “Step into the garage” (a 35 KB still, `public/poster.webp`, stands in until then), so the page reads at once on a slow connection. The controls sit in a dock at the bottom: Adjust opens as a drawer, with a “Tilt the phone to look around” switch (iPhones ask permission first), and Android phones give a short vibration when the engine starts or revs. Add `?live` to start the garage straight away.
 - About me puts you in the driver's seat. To get out, click the driver's door to open it, then click the garage outside; or use "Leave the car".
