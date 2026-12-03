@@ -148,9 +148,9 @@
   ],
   "skills": [
     {
-      "name": "Artificial Intelligence",
+      "name": "AI-assisted development",
       "level": 9,
-      "group": "Skill"
+      "group": "Other"
     },
     {
       "name": "Java",
@@ -175,27 +175,27 @@
     {
       "name": "HTML",
       "level": 9,
-      "group": "Web"
+      "group": "Frontend"
     },
     {
       "name": "CSS",
       "level": 8,
-      "group": "Web"
+      "group": "Frontend"
     },
     {
       "name": "JavaScript",
-      "level": 5,
-      "group": "Web"
+      "level": 7,
+      "group": "Languages"
     },
     {
       "name": "React",
       "level": 6,
-      "group": "Languages"
+      "group": "Frameworks"
     },
     {
       "name": "Next.js",
       "level": 5,
-      "group": "Languages"
+      "group": "Frameworks"
     }
   ]
 }

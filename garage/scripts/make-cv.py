@@ -27,13 +27,13 @@ def project(x):
     return f'''<div class="proj"><div class="proj-head"><h3>{e(x["name"])}</h3><span class="tag">{e(x.get("type",""))} · {e(x["year"])}</span></div>
       <p>{e(x.get("blurb", "").strip())}</p>{f'<a href="{e(url)}">{e(host)}</a>' if url else ""}</div>'''
 
-groups = []
-for s in d['skills']:
-    if s['group'] not in groups: groups.append(s['group'])
+# three levels, as on the site (src/data.ts TIERS): 8+ proficient, 6-7 comfortable, else familiar
+TIERS = [('Proficient', 8), ('Comfortable', 6), ('Familiar', 0)]
+tier = lambda lv: next(n for n, m in TIERS if lv >= m)
 skills = ''.join(
-    f'<div class="sg"><p class="label">{e(g)}</p>' + ''.join(
-        f'<div class="skill"><span>{e(s["name"])}</span><span class="bar"><i style="width:{s["level"]*10}%"></i></span></div>'
-        for s in d['skills'] if s['group'] == g) + '</div>' for g in groups)
+    f'<div class="sg"><p class="label">{n}</p><div class="chips">' + ''.join(
+        f'<span class="chip chip-{n.lower()}">{e(s["name"])}</span>' for s in d['skills'] if tier(s['level']) == n) + '</div></div>'
+    for n, _ in TIERS if any(tier(s['level']) == n for s in d['skills']))
 langs = ''.join(f'<div class="lang"><span>{e(l["name"])}</span><span class="muted">{e(l["level"])}</span></div>' for l in p['languages'])
 links = {l['label']: l['href'] for l in p['links']}
 short = lambda u: re.sub(r'^https?://(www\.)?', '', u).rstrip('/')
@@ -66,10 +66,15 @@ main {{ padding: 11mm 11mm 8mm 9mm }}
 main .label {{ color: var(--muted) }}
 aside h2 {{ font-size: 8pt; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #ff5c63; margin: 5.5mm 0 2.5mm }}
 .c {{ margin-bottom: 2mm }} .c p:last-child {{ font-size: 8.3pt; word-break: break-word }}
-.sg {{ margin-bottom: 2.2mm }} .sg .label {{ margin-bottom: 1.2mm }}
+.sg {{ margin-bottom: 3mm }} .sg .label {{ margin-bottom: 1.4mm }}
 .skill {{ display: grid; grid-template-columns: 1fr 19mm; align-items: center; gap: 2mm; font-size: 8.3pt; margin-bottom: .5mm }}
 .bar {{ height: 1.3mm; background: rgb(255 255 255 / .14); border-radius: 1mm; overflow: hidden }}
 .bar i {{ display: block; height: 100%; background: var(--accent) }}
+.chips {{ display: flex; flex-wrap: wrap; gap: 1.2mm }}
+.chip {{ font-size: 8pt; font-weight: 600; padding: .5mm 2.2mm; border-radius: 3mm; border: .25mm solid rgb(255 255 255 / .22) }}
+.chip-proficient {{ background: var(--accent); border-color: var(--accent); color: #fff }}
+.chip-comfortable {{ background: rgb(255 255 255 / .12) }}
+.chip-familiar {{ color: rgb(233 235 238 / .75) }}
 .lang {{ display: flex; justify-content: space-between; font-size: 8.3pt; margin-bottom: .5mm }}
 .edu {{ margin-bottom: 2.6mm }} .edu h3 {{ font-size: 8.6pt; font-weight: 700; line-height: 1.3 }} .edu p {{ font-size: 8pt }}
 .muted {{ color: rgb(233 235 238 / .55) }}

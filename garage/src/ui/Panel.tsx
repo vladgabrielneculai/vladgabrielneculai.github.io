@@ -1,4 +1,4 @@
-import { CV, experience, profile, projects, skills, tabs, type Tab } from '../data'
+import { CV, experience, profile, projects, skills, tabs, TIERS, tierOf, type Tab } from '../data'
 import { useEffect, useRef, useState } from 'react'
 import { useStore } from '../store'
 
@@ -110,27 +110,24 @@ function Projects() {
 }
 
 function Skills() {
-  const groups = [...new Set(skills.map((s) => s.group))]
   return (
     <div className="space-y-5">
-      {groups.map((g) => (
-        <div key={g}>
-          <p className="label mb-2">{g}</p>
-          <ul className="space-y-2.5">
-            {skills
-              .filter((s) => s.group === g)
-              .map((s) => (
-                <li key={s.name} className="flex items-center gap-4 text-sm">
-                  <span className="w-24 shrink-0 font-semibold">{s.name}</span>
-                  <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-ink/8" role="img" aria-label={`${s.level} out of 10`}>
-                    <span className="block h-full rounded-full bg-accent" style={{ width: `${s.level * 10}%` }} />
-                  </span>
+      {TIERS.map((t) => {
+        const list = skills.filter((s) => tierOf(s.level) === t.name)
+        if (!list.length) return null
+        return (
+          <div key={t.name}>
+            <p className="label mb-2">{t.name}</p>
+            <ul className="flex flex-wrap gap-1.5">
+              {list.map((s) => (
+                <li key={s.name} className={`rounded-full px-3 py-1.5 text-[13px] font-semibold ${t.name === 'Proficient' ? 'bg-accent text-white' : t.name === 'Comfortable' ? 'bg-ink/8 text-ink' : 'border border-line text-ink/70'}`}>
+                  {s.name}
                 </li>
               ))}
-          </ul>
-        </div>
-      ))}
-      <p className="text-xs text-ink/45">Self-assessed.</p>
+            </ul>
+          </div>
+        )
+      })}
     </div>
   )
 }

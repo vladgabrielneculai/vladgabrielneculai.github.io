@@ -70,6 +70,15 @@ export async function loadContent() {
   ;({ profile, experience, projects, skills } = content)
 }
 
+// Skills are shown in three honest levels rather than as scores; the 0–10 level in the
+// content decides which.
+export const TIERS = [
+  { name: 'Proficient', min: 8 },
+  { name: 'Comfortable', min: 6 },
+  { name: 'Familiar', min: 0 },
+] as const
+export const tierOf = (level: number) => TIERS.find((t) => level >= t.min)!.name
+
 // The CV as a PDF, made from this same content (`npm run cv`).
 export const CV = `${import.meta.env.BASE_URL}Vlad-Gabriel-Neculai-CV.pdf`
 
