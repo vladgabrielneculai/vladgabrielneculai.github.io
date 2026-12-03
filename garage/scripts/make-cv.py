@@ -60,11 +60,11 @@ page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{e(
 @page {{ size: A4; margin: 0 }}
 * {{ box-sizing: border-box; margin: 0; padding: 0 }}
 :root {{ --ink: #14161a; --accent: #b1121d; --line: rgb(20 22 26 / .12); --muted: rgb(20 22 26 / .6) }}
-html {{ font: 400 8.5pt/1.36 'Manrope Variable', sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact }}
+html {{ font: 400 8.2pt/1.32 'Manrope Variable', sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact }}
 a {{ color: inherit; text-decoration: none }}
 .page {{ width: 210mm; min-height: 297mm; display: grid; grid-template-columns: 64mm 1fr }}
 aside {{ background: #14161a; color: #e9ebee; padding: 12mm 6mm 10mm 8mm }}
-main {{ padding: 11mm 11mm 8mm 9mm }}
+main {{ padding: 10mm 10mm 7mm 8mm }}
 .photo {{ width: 30mm; height: 30mm; border-radius: 50%; object-fit: cover; border: 1.2mm solid #2a2d33; margin-bottom: 5mm }}
 .label {{ font: 600 7.2pt 'JetBrains Mono Variable', monospace; letter-spacing: .06em; text-transform: uppercase; color: rgb(233 235 238 / .5) }}
 main .label {{ color: var(--muted) }}
@@ -89,14 +89,14 @@ aside h2 {{ font-size: 8pt; font-weight: 800; letter-spacing: .12em; text-transf
 header .role {{ font: 600 8.4pt 'JetBrains Mono Variable', monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--accent) }}
 header h1 {{ font-size: 26pt; font-weight: 800; line-height: .98; letter-spacing: -.035em; margin: 1.5mm 0 3mm }}
 .about p {{ color: rgb(20 22 26 / .78); margin-bottom: 1.6mm }}
-section h2 {{ display: flex; align-items: center; gap: 3mm; font-size: 8pt; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin: 4mm 0 2.6mm }}
+section h2 {{ display: flex; align-items: center; gap: 3mm; font-size: 8pt; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin: 3.4mm 0 2.2mm }}
 section h2::after {{ content: ''; flex: 1; height: .3mm; background: var(--line) }}
-.entry {{ display: grid; grid-template-columns: 25mm 1fr; gap: 3mm; margin-bottom: 2.4mm; break-inside: avoid }}
+.entry {{ display: grid; grid-template-columns: 25mm 1fr; gap: 3mm; margin-bottom: 2mm; break-inside: avoid }}
 .when {{ font: 500 7pt/1.8 'JetBrains Mono Variable', monospace; color: var(--muted) }}
 .entry h3, .proj h3 {{ font-size: 9.8pt; font-weight: 800; line-height: 1.3 }}
 .org {{ color: var(--muted); font-weight: 600 }}
 .entry ul {{ margin: 1.2mm 0 0 4mm; color: rgb(20 22 26 / .8) }}
-.entry li {{ margin-bottom: .3mm }} .entry li::marker {{ color: var(--accent) }}
+.entry li {{ margin-bottom: .1mm }} .entry li::marker {{ color: var(--accent) }}
 .proj {{ border: .3mm solid var(--line); border-radius: 3mm; padding: 2mm 3.2mm; margin-bottom: 2mm; break-inside: avoid }}
 .proj-head {{ display: flex; justify-content: space-between; align-items: baseline }}
 .tag {{ font: 600 7.2pt 'JetBrains Mono Variable', monospace; letter-spacing: .05em; text-transform: uppercase; color: var(--accent) }}

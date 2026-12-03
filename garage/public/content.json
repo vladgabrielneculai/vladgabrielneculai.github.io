@@ -102,11 +102,15 @@
     },
     {
       "when": "May 2022 — Dec 2025",
-      "title": "Programming Analyst",
+      "title": "Programming Analyst (part-time)",
       "org": "Școala Gimnazială Grigore Tocilescu",
       "kind": "work",
       "notes": [
-        "Administered the school's network and IT equipment, diagnosing and fixing hardware and software faults."
+        "Administered the school's network, computers and printers, from installation and updates to troubleshooting.",
+        "Managed user accounts, Wi-Fi access and the school's digital platforms (e.g. Google Workspace or Microsoft 365, the electronic gradebook).",
+        "Supported teachers with technology in class, and with online or hybrid teaching.",
+        "Kept an inventory of IT equipment, and handled backups and antivirus.",
+        "Did this part-time alongside my studies and other jobs."
       ]
     },
     {
@@ -115,7 +119,9 @@
       "org": "Școala Gimnazială Grigore Tocilescu",
       "kind": "work",
       "notes": [
-        "Taught informatics to students aged 11–14, and designed lessons and assessments to track their progress."
+        "Taught informatics and ICT to grades 5–8: algorithms, programming basics (e.g. Scratch, Python or C++), office tools and online safety.",
+        "Planned lessons and practical exercises following the national curriculum.",
+        "Designed tests and projects to assess progress, and gave each student feedback."
       ]
     }
   ],
